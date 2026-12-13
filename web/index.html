@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Lab-Radar — only what collides with your work</title>
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%23e0b341' stroke-width='2'/><circle cx='16' cy='16' r='5' fill='%23e0b341'/></svg>">
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand" title="Lab-Radar">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+        <path d="M12 12 L12 2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+      </svg>
+      <span>LAB·RADAR</span>
+    </div>
+
+    <div class="profile-bar">
+      <nav class="profiles" id="profiles" aria-label="Research profile"></nav>
+      <button class="btn ghost small" id="new-profile-btn" title="Create a profile from your own papers">
+        <span aria-hidden="true">+</span> New profile
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <span class="engine-pill" id="engine-pill">
+        <span class="dot"></span><span id="engine-label">checking engine</span>
+      </span>
+      <button class="btn ghost small" id="trace-btn" aria-haspopup="dialog">
+        Trace <span class="count" id="trace-count">0</span>
+      </button>
+      <button class="btn icon" id="theme-btn" aria-label="Toggle colour theme" title="Toggle theme">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm0 1.6v11.8a5.9 5.9 0 0 1 0-11.8Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Personal research radar · arXiv + CFP</p>
+      <h1>Only the preprints that<br><span class="hl">collide with your work.</span></h1>
+      <p class="lede">
+        A keyword alert sends you forty papers a week; thirty-nine are noise, and the one you
+        already read comes back twice.
+        <span class="sub">Lab-Radar reads new preprints against your own papers, interrupts you only
+        on a real collision, and leaves one line of evidence for every silence.</span>
+      </p>
+      <div class="actions">
+        <button class="btn primary" id="run-demo">
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="ico"><path d="M4 2.6v10.8L13 8 4 2.6Z" fill="currentColor"/></svg>
+          Run 6-scenario demo
+        </button>
+        <button class="btn" id="run-scan">
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="ico"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Live arXiv scan
+        </button>
+        <button class="btn" id="score-btn" type="button">Score a paper</button>
+        <span class="hint" id="run-hint">deterministic · works offline</span>
+      </div>
+    </div>
+
+    <aside class="scope" aria-label="This run at a glance">
+      <div class="scope-head">
+        <span class="label" id="scope-label">THIS RUN</span>
+        <span class="scope-time" id="scope-time">—</span>
+      </div>
+      <div class="scope-big">
+        <span id="scope-events">0</span><span class="unit">events</span>
+        <span class="scope-records" id="scope-records">0 records</span>
+      </div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <div class="scope-grid" id="scope-grid"></div>
+      <p class="scope-note" id="scope-note">Standby. Run the demo to see six decisions.</p>
+    </aside>
+  </section>
+
+  <div class="layout">
+    <section class="main-col">
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="Views">
+          <button class="tab active" data-tab="feed" role="tab" aria-selected="true">Radar feed</button>
+          <button class="tab" data-tab="map" role="tab" aria-selected="false">Signal map</button>
+          <button class="tab" data-tab="queue" role="tab" aria-selected="false">Reading queue <span class="count" id="queue-count">0</span></button>
+        </div>
+        <div class="filters" id="filters" aria-label="Filter decisions">
+          <button class="pill active" data-filter="ALL">All</button>
+          <button class="pill" data-filter="ACT">Act</button>
+          <button class="pill" data-filter="SILENT">Silent</button>
+          <button class="pill" data-filter="HOLD">Hold</button>
+          <button class="pill" data-filter="REJECTED">Rejected</button>
+        </div>
+      </div>
+
+      <div id="feed" class="feed" aria-live="polite"></div>
+
+      <div id="map-view" class="panel hidden">
+        <div class="panel-head">
+          <h2>Overlap × novelty</h2>
+          <p>Every item in this run, scored against your own papers. Top-left is already covered; top-right is a real collision.</p>
+        </div>
+        <div id="map" class="map"></div>
+        <div class="legend" id="map-legend"></div>
+      </div>
+
+      <div id="queue-view" class="panel hidden">
+        <div class="panel-head">
+          <h2>Reading queue</h2>
+          <p>Only items you approved. The radar writes nothing here on its own.</p>
+        </div>
+        <div id="queue-list" class="queue-list"></div>
+      </div>
+
+      <div class="run-strip" id="run-strip"></div>
+    </section>
+
+    <aside class="rail">
+      <section class="card" id="inbox-card">
+        <div class="card-head">
+          <h2>Approval inbox</h2>
+          <span class="badge" id="inbox-count">0</span>
+        </div>
+        <div id="inbox" class="inbox"></div>
+      </section>
+
+      <section class="card" id="holds-card">
+        <div class="card-head">
+          <h2>On hold</h2>
+          <span class="badge" id="holds-count">0</span>
+        </div>
+        <div id="holds" class="inbox"></div>
+      </section>
+
+      <section class="card how">
+        <div class="card-head"><h2>How a decision is made</h2></div>
+        <ol class="how-list">
+          <li><span>01</span><div><b>Cheap checks first</b><p>Duplicate, off-topic and hardware noise are dropped before any model call.</p></div></li>
+          <li><span>02</span><div><b>Overlap with your papers</b><p>Concept weights from your profile, novelty against your own library.</p></div></li>
+          <li><span>03</span><div><b>The judge holds the second key</b><p>It reads the paper: only a <i>collides</i> backed by verbatim quotes lets the score act. It also re-reads a few papers the score silenced and can raise one to hold.</p></div></li>
+          <li><span>04</span><div><b>You approve the write</b><p>Nothing enters the reading queue without a tap. Holds wait in <i>On hold</i> until you resolve them; rejections tune the weights.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="card meta-card" id="meta-card"></section>
+    </aside>
+  </div>
+</main>
+
+<footer class="wrap footer">
+  <span>Lab-Radar · MVP for the LangChain Personal Agent &amp; Arbiter Hacks hackathons</span>
+  <span class="footer-links">
+    <a href="/api/docs" target="_blank" rel="noopener">API</a>
+    <a href="/api/traces.jsonl" download>traces.jsonl</a>
+    <a href="https://export.arxiv.org/api/query?search_query=all:electron&max_results=1" target="_blank" rel="noopener">arXiv API</a>
+  </span>
+</footer>
+
+<!-- Trace inspector -->
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Execution trace" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h2>Execution trace</h2>
+      <p>logs/traces.jsonl · <span id="drawer-count">0</span> records</p>
+    </div>
+    <div class="drawer-actions">
+      <span class="tag" id="trace-integrity" title="lab-radar verify: the HMAC chain over every trace line">chain …</span>
+      <a class="btn ghost small" href="/api/traces.jsonl?v=1" download>Download</a>
+      <button class="btn icon" id="drawer-close" aria-label="Close trace">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="drawer-filters" id="trace-filters">
+    <button class="pill active" data-tfilter="ALL">All</button>
+    <button class="pill" data-tfilter="ACT">Act</button>
+    <button class="pill" data-tfilter="SILENT">Silent</button>
+    <button class="pill" data-tfilter="SILENT_DUPLICATE">Duplicate</button>
+    <button class="pill" data-tfilter="HOLD">Hold</button>
+    <button class="pill" data-tfilter="REJECTED">Rejected</button>
+  </div>
+  <div class="drawer-body" id="trace-list"></div>
+</aside>
+
+<!-- New profile modal -->
+<div class="modal wide" id="new-profile" role="dialog" aria-modal="true" aria-label="New research profile" aria-hidden="true">
+  <form class="modal-card" id="profile-form" autocomplete="off">
+    <div class="modal-head">
+      <div>
+        <h2>New research profile</h2>
+        <p class="modal-sub">Your own text sets the vocabulary: concepts are extracted with TF-IDF from
+        what you paste, and every scan is scored against it. Nothing leaves this machine.</p>
+      </div>
+      <button class="btn icon" type="button" data-close-profile aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="form-grid">
+      <label>Name <span class="req">required</span>
+        <input name="display_name" placeholder="Wei Zhang" maxlength="80" required>
+      </label>
+      <label>Affiliation / role
+        <input name="role" placeholder="ICU data science · Seoul National University" maxlength="120">
+      </label>
+      <label>Research field
+        <input name="field" placeholder="clinical informatics" maxlength="80">
+      </label>
+      <label>Switch label
+        <input name="label" placeholder="optional, max 40 characters" maxlength="40">
+      </label>
+      <label class="wide">arXiv query
+        <input name="query" placeholder='optional — all:"sepsis" AND (all:"prediction" OR all:"alert")'>
+      </label>
+      <label class="wide">Keywords <span class="hint-inline">comma separated; they become the strongest concepts</span>
+        <input name="keywords" placeholder="sepsis prediction, alert fatigue">
+      </label>
+    </div>
+
+    <div class="paper-block">
+      <div class="input-tabs" id="paper-tabs" role="tablist" aria-label="How to add your papers">
+        <button type="button" class="tab active" data-paper-tab="bibtex" role="tab">BibTeX</button>
+        <button type="button" class="tab" data-paper-tab="arxiv" role="tab">arXiv IDs</button>
+        <button type="button" class="tab" data-paper-tab="manual" role="tab">Title + abstract</button>
+      </div>
+
+      <div class="paper-pane" data-paper-pane="bibtex">
+        <textarea name="bibtex" rows="7" spellcheck="false"
+          placeholder="@article{kim2026, title={...}, author={Kim, D. and Park, J.}, journal={Drones}, year={2026}, abstract={...}}"></textarea>
+        <p class="pane-hint">Paste a .bib file. Titles, authors, venues, years, DOIs and abstracts are read.</p>
+      </div>
+
+      <div class="paper-pane hidden" data-paper-pane="arxiv">
+        <textarea name="arxiv_ids" rows="3" spellcheck="false" placeholder="2512.01847, 2405.12345"></textarea>
+        <p class="pane-hint">One id or abs link per line. They are fetched from arXiv in one request.</p>
+        <button class="btn ghost small" type="button" id="preview-papers">Check what arXiv returns</button>
+      </div>
+
+      <div class="paper-pane hidden" data-paper-pane="manual">
+        <div id="manual-rows"></div>
+        <button class="btn ghost small" type="button" id="add-paper">+ Add another paper</button>
+      </div>
+    </div>
+
+    <p class="form-status" id="profile-status" role="status"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" data-close-profile>Cancel</button>
+      <button class="btn primary" type="submit" id="create-profile">Create profile</button>
+    </div>
+  </form>
+</div>
+
+<!-- Score one paper -->
+<div class="modal wide" id="score-modal" role="dialog" aria-modal="true" aria-label="Score a paper" aria-hidden="true">
+  <form class="modal-card" id="score-form" autocomplete="off">
+    <div class="modal-head">
+      <div>
+        <h2>Score a paper against this profile</h2>
+        <p class="modal-sub">Paste any title and abstract: it runs through the same gates, score and judge
+        as a scan, with no network. With a model configured, a paper the score silences still gets read.</p>
+      </div>
+      <button class="btn icon" type="button" data-close-score aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="seg score-kind" role="radiogroup" aria-label="What are you pasting?">
+      <label><input type="radio" name="kind" value="paper" checked> A paper</label>
+      <label><input type="radio" name="kind" value="cfp"> A call for papers</label>
+    </div>
+    <div class="form-grid">
+      <label class="wide">Title <span class="req">required</span>
+        <input name="title" maxlength="500" required>
+      </label>
+      <label class="wide paper-only">Authors <span class="hint">optional · comma-separated, so a near copy of your paper by others is told apart from yours</span>
+        <input name="authors" maxlength="1000" placeholder="e.g. A. Lee, B. Chen">
+      </label>
+      <label class="wide cfp-only" hidden>Venue
+        <input name="venue" maxlength="200" placeholder="e.g. ICUAS 2027">
+      </label>
+    </div>
+    <div class="paper-pane">
+      <textarea name="abstract" rows="7" maxlength="6000" placeholder="Abstract (at least a dozen words)" required></textarea>
+    </div>
+    <fieldset class="cfp-only cfp-sources" hidden>
+      <legend>What each page says — the radar compares them, so paste the deadline as each page states it</legend>
+      <div class="cfp-source"><input name="src_name" placeholder="workshop page"><input name="src_deadline" placeholder="8 Jan 2027"><input name="src_url" placeholder="https://… page URL"></div>
+      <div class="cfp-source"><input name="src_name" placeholder="main conference page"><input name="src_deadline" placeholder="2027-01-15"><input name="src_url" placeholder="https://… page URL"></div>
+    </fieldset>
+    <p class="form-status" id="score-status" role="status"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" data-close-score>Cancel</button>
+      <button class="btn primary" type="submit">Score it</button>
+    </div>
+  </form>
+</div>
+
+<!-- BibTeX modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>BibTeX</h2>
+      <button class="btn icon" id="modal-close" aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <pre class="bib" id="bib-text"></pre>
+    <div class="modal-actions">
+      <a class="btn" id="bib-download" href="#" download>Download .bib</a>
+      <button class="btn primary" id="bib-copy">Copy</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

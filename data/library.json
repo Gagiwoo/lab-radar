@@ -1,0 +1,104 @@
+{
+  "_note": "Your own work in the UAV / multi-UAV navigation line, used for overlap/novelty comparison and duplicate detection. Every entry is a real publication of 김도윤 (Doyun Kim) and its `source` names the record it was read from; the full publication list (including the WSN and radar-imaging papers that are outside this research line) is on dodo-port.github.io. Text notes: the KMPL abstract summarizes the article's own repository record (README, CITATION.cff, manuscript tables), not the publisher text; the JKSS 2026 abstract is the published abstract; the wildfire abstract summarizes its portfolio demo page. Where a paper is in Korean, `title_ko` is the published Korean title and `title_note` says so — the English title is a translation. `verified` is true only where the paper's record could be checked; the two `llm_security` entries are synthetic records of the demo persona (not publications of anyone) and carry `verified: false`.",
+  "items": [
+    {
+      "id": "kmpl_2026",
+      "profile_id": "uav_rl",
+      "title": "Motion-Primitive Lookahead Versus Potential-Field and Histogram-Based Avoidance for Turn-Rate-Constrained UAVs: A Density–Dynamics Evaluation",
+      "authors": ["Doyun Kim", "J.H. Park", "S.C. Park"],
+      "venue": "Drones (MDPI, SCIE)",
+      "year": 2026,
+      "volume": "10(12), 911",
+      "doi": "10.3390/drones10120911",
+      "url": "https://doi.org/10.3390/drones10120911",
+      "verified": true,
+      "source": "https://github.com/Gagiwoo/KMPL — README.md, CITATION.cff, manuscript/tables/tab_main.tex, manuscript/tables/tab_equal_margin.tex",
+      "record": "Code, configurations, seed lists and 24,354 episode-level records archived at doi:10.5281/zenodo.24961682 (v1.0.1: 10.5281/zenodo.24961685)",
+      "abstract": "Turn-rate-constrained UAVs cannot turn as sharply as reactive avoidance assumes, and dense obstacle fields expose the difference. We compare a motion-primitive lookahead planner (KMPL) with tuned reactive methods — a surface-distance artificial potential field (APF) and VFH+ — on inside missions over four dynamics models (a holonomic reference and minimum turning radii of 7.5, 14.6 and 30 m) and ten obstacle densities from 0 to 0.20, with 15 UAVs per episode and 30 evaluation seeds (5001-5030); the reactive methods are tuned per condition on 10 separate seeds. KMPL expands short motion primitives that respect the turning limit and uses no learning library. At a 30 m minimum turning radius and density 0.10 the contact-free reach rate is 0.844 for KMPL, 0.540 for VFH+ and 0.318 for the surface-distance APF; VFH+ closes that gap at smaller turning radii, and with the same 1.31 cm obstacle margin for every method KMPL leads VFH+ by 0.316 at that condition. Further parts cover missions outside the climb envelope, non-uniform obstacle layouts, rollout variants (DWA with fixed speed and with speed sampling), a Hybrid A* path check and timing; the configurations and episode records are archived. The evidence is simulation only."
+    },
+    {
+      "id": "jkss_2026",
+      "profile_id": "uav_rl",
+      "title": "A Study on UAV Path Planning Simulation Techniques for Precision Agriculture Applying Multi-Scale Attention Mechanisms",
+      "title_ko": "다중 스케일 어텐션 메커니즘을 적용한 정밀 농업용 UAV 경로 시뮬레이션 기법 연구",
+      "authors": ["Doyun Kim", "J.H. Park", "S.C. Park"],
+      "venue": "Journal of the Korea Society for Simulation",
+      "year": 2026,
+      "volume": "35(1), 79-93",
+      "doi": "10.9709/JKSS.2026.35.1.079",
+      "url": "https://doi.org/10.9709/JKSS.2026.35.1.079",
+      "verified": true,
+      "source": "https://doi.org/10.9709/JKSS.2026.35.1.079 — publisher record (received 2026-01-30, accepted 2026-03-09, published 2026-03-31) and its abstract",
+      "abstract": "In precision agriculture, weeds reduce crop productivity by competing for water and nutrients, and UAV-based selective weed management offers an effective way to lower environmental impact and costs. For invasive weeds, incomplete detection leads to rapid re-infestation, making maximum possible coverage essential. Previous studies focused on discovering as many weeds as possible without systematically optimizing paths for complete field-wide search. Although van Essen et al. attempted full-field search using reinforcement learning, their Average Pooling of the global map caused spatial information loss, preventing reliable detection of as many weeds as possible. This study reformulates the problem to \"planning efficient paths that find all weeds\", and proposes a DQN-based UAV path planning framework integrating CBAM attention and multi-scale feature learning. Across three distribution scenarios, the proposed method approximately doubles the complete search success rate while reducing path length by 30-40%, demonstrating feasibility of full-field coverage and applicability to general map-based reinforcement learning tasks."
+    },
+    {
+      "id": "mumt_sim_2026",
+      "profile_id": "uav_rl",
+      "title": "Cross-Module Consistency Checking for Manned-Unmanned Teaming Mission-Planning Simulation",
+      "title_ko": "유무인 복합운용 임무계획 시뮬레이션의 교차모듈 정합성 점검",
+      "title_note": "English title translated from the Korean title on the portfolio; the paper is in Korean.",
+      "authors": ["Doyun Kim", "D. Yoon", "J. Min"],
+      "venue": "Journal of the Korea Society for Simulation (accepted, in press)",
+      "year": 2026,
+      "verified": true,
+      "source": "https://dodo-port.github.io/ — publication list (J3: 게재 승인, 게재 예정)",
+      "note": "Accepted and in press at the time of writing: no volume, page range or DOI is issued yet, and no public abstract exists. The entry therefore carries the title only, and no summary of content is added beyond what the title states.",
+      "abstract": ""
+    },
+    {
+      "id": "uav_path_2025",
+      "profile_id": "uav_rl",
+      "title": "Adaptive Multi-UAV Path Planning System for Military Environments",
+      "title_ko": "군사환경 적응형 다중 UAV 경로계획 시스템",
+      "title_note": "English title translated from the Korean title on the portfolio; the paper is in Korean.",
+      "authors": ["Doyun Kim", "D. Lee", "B. Park", "S. Kim", "S. Park", "J. Jang", "S. Lee"],
+      "venue": "Autumn Conference, Korea Internet & Information Society",
+      "year": 2025,
+      "verified": true,
+      "source": "https://dodo-port.github.io/ — publication list (C2, 한국인터넷정보학회 추계학술발표대회 2025)",
+      "note": "Conference paper, Korean; no public abstract, so the entry carries the title only.",
+      "abstract": ""
+    },
+    {
+      "id": "wildfire_2026",
+      "profile_id": "uav_rl",
+      "title": "Detection-Box Merging and Relaxed Data Association for Identifier Continuity of Multiple Fire Points in Drone Wildfire Imagery",
+      "title_ko": "드론 기반 산불 영상에서 다중 화점의 식별자 연속성 향상을 위한 검출 상자 병합 및 데이터 연관 기준 완화",
+      "title_note": "English title translated from the Korean title on the portfolio; the paper is in Korean.",
+      "authors": ["Doyun Kim", "K.P. Park", "D.B. Kim"],
+      "venue": "Autumn Conference, Korean Society of Forest Fire (한국산불학회 추계학술대회)",
+      "year": 2026,
+      "verified": true,
+      "source": "https://dodo-port.github.io/ — publication list; https://dodo-port.github.io/wildfire-tracks.html — demo record with the measured result",
+      "abstract": "In drone imagery of a wildfire, flame and smoke change shape frame by frame, so one fire point yields several detection boxes and low-confidence detections; under the usual tracking criteria the association breaks and a new identifier is issued for the same fire point. We merge the detection boxes that belong to one fire point and relax the data-association criterion, so that consecutive observations of the same fire point keep one identifier. The comparison uses ByteTrack with its default settings as the baseline on a stored greenspace video; in that video the number of generated identifiers falls from 16 to 4, the number of fire points it shows. The reported measure is identifier continuity on one recorded clip, not tracking accuracy, and performance under other capture conditions is not established. The work is a tracking foundation for per-fire-point response; no firefighting effect is evaluated."
+    },
+    {
+      "id": "guardrail_chained_2026",
+      "profile_id": "llm_security",
+      "title": "Guardrail Bypass via Chained Tool Calls in LLM Agents",
+      "authors": [
+        "LLM Security demo persona"
+      ],
+      "venue": "synthetic demo library",
+      "year": 2026,
+      "verified": false,
+      "synthetic": true,
+      "source": "synthetic — written for the LLM Security demo persona; not a real paper and not by a real author",
+      "abstract": "We study how a sequence of individually benign tool calls can compose into a policy violation in a tool-using LLM agent. A guardrail that scores each call in isolation accepts every step of the chain. We instrument the tool schema with provenance labels and block 87 % of the composed attacks at a 2 % false positive rate. Evaluation covers four agent frameworks and 240 attack chains."
+    },
+    {
+      "id": "ipi_bench_2026",
+      "profile_id": "llm_security",
+      "title": "Benchmarking Indirect Prompt Injection in Browser Agents",
+      "authors": [
+        "LLM Security demo persona"
+      ],
+      "venue": "synthetic demo library",
+      "year": 2026,
+      "verified": false,
+      "synthetic": true,
+      "source": "synthetic — written for the LLM Security demo persona; not a real paper and not by a real author",
+      "abstract": "We release a benchmark of 500 web pages carrying indirect prompt injection payloads for browser agents. Task success drops from 71 % to 34 % under attack, and no evaluated guardrail exceeds 60 % detection. The benchmark separates payload delivery from payload effect so that defences can be compared per stage."
+    }
+  ]
+}

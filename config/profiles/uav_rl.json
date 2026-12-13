@@ -1,0 +1,240 @@
+{
+  "id": "uav_rl",
+  "label": "UAV RL",
+  "display_name": "김도윤",
+  "role": "Ph.D. candidate · Ajou University",
+  "tagline": "Multi-UAV navigation · turn-rate-constrained avoidance",
+  "my_method": "Motion-primitive lookahead (KMPL)",
+  "my_constraint": "Turn-rate limit · minimum turning radius 7.5–30 m",
+  "my_evaluation": "Simulation · 4 dynamics models · 15 UAVs · 30 seeds",
+  "library_ids": [
+    "kmpl_2026",
+    "jkss_2026",
+    "mumt_sim_2026",
+    "uav_path_2025",
+    "wildfire_2026"
+  ],
+  "query": "all:\"multi-UAV\" AND (all:\"path planning\" OR all:\"reinforcement learning\")",
+  "act_threshold": 0.5,
+  "hold_floor": 0.38,
+  "min_core_concepts": 2,
+  "collides_when": [
+    [
+      "multi_uav_planning",
+      "turn_rate"
+    ],
+    [
+      "multi_uav_planning",
+      "precision_ag"
+    ],
+    [
+      "multi_uav_planning",
+      "wildfire"
+    ]
+  ],
+  "concepts": [
+    {
+      "id": "multi_uav_planning",
+      "label": "Multi-UAV planning",
+      "weight": 1.0,
+      "facets": [
+        [
+          "multi-uav",
+          "multiagent uav",
+          "multi-agent uav",
+          "uav swarm",
+          "uav team",
+          "uav fleet",
+          "cooperative uav",
+          "multiple uavs",
+          "multiple drones",
+          "drone swarm",
+          "drone fleet",
+          "team of drones",
+          "aircraft formation",
+          "multiple fixed-wing",
+          "team of fixed-wing"
+        ],
+        [
+          "path planning",
+          "trajectory planning",
+          "mission planning",
+          "route planning",
+          "coverage planning",
+          "mission design",
+          "path generation",
+          "routing",
+          "collision avoidance",
+          "conflict-free",
+          "manoeuvre",
+          "maneuver",
+          "motion planning",
+          "coordinate routes"
+        ]
+      ]
+    },
+    {
+      "id": "turn_rate",
+      "label": "Turn-rate constraint",
+      "weight": 0.95,
+      "facets": [
+        [
+          "turn-rate",
+          "turn rate",
+          "curvature",
+          "dubins",
+          "kinodynamic",
+          "kinematic",
+          "fixed-wing",
+          "turning radius",
+          "bounded curvature",
+          "bank angle",
+          "yaw rate",
+          "heading change",
+          "change heading"
+        ],
+        [
+          "constraint",
+          "constrained",
+          "limit",
+          "feasible",
+          "bounded",
+          "minimum",
+          "limited",
+          "maximum"
+        ]
+      ]
+    },
+    {
+      "id": "marl",
+      "label": "Multi-agent RL",
+      "weight": 0.9,
+      "facets": [
+        [
+          "reinforcement learning",
+          "marl",
+          "ppo",
+          "actor-critic",
+          "q-learning",
+          "policy gradient"
+        ],
+        [
+          "multi-agent",
+          "cooperative",
+          "decentralized",
+          "swarm",
+          "fleet"
+        ]
+      ]
+    },
+    {
+      "id": "precision_ag",
+      "label": "Precision agriculture",
+      "weight": 0.7,
+      "facets": [
+        [
+          "precision agriculture",
+          "agricultural",
+          "crop",
+          "spraying",
+          "field coverage"
+        ],
+        [
+          "uav",
+          "drone",
+          "aerial"
+        ]
+      ]
+    },
+    {
+      "id": "wildfire",
+      "label": "Wildfire tracking",
+      "weight": 0.75,
+      "facets": [
+        [
+          "wildfire",
+          "fire front",
+          "smoke plume",
+          "burn scar"
+        ],
+        [
+          "tracking",
+          "monitoring",
+          "detection",
+          "uav"
+        ]
+      ]
+    },
+    {
+      "id": "energy_aware",
+      "label": "Energy-aware planning",
+      "weight": 0.5,
+      "facets": [
+        [
+          "energy-aware",
+          "energy aware",
+          "battery-aware",
+          "battery",
+          "power budget",
+          "endurance limit"
+        ],
+        [
+          "planning",
+          "coverage",
+          "mission",
+          "assignment",
+          "uav",
+          "quadcopter"
+        ]
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "hardware",
+      "label": "airframe / battery hardware",
+      "terms": [
+        "battery pack",
+        "battery thermal",
+        "lithium polymer",
+        "propeller design",
+        "motor efficiency",
+        "frame design",
+        "heatsink",
+        "cell temperature"
+      ]
+    },
+    {
+      "id": "non_technical",
+      "label": "legal / policy / insurance / media writing",
+      "terms": [
+        "patent",
+        "litigation",
+        "court filings",
+        "legal essay",
+        "insurance",
+        "insurer",
+        "actuarial",
+        "magazine",
+        "journalism",
+        "policy recommendations",
+        "regulators"
+      ]
+    }
+  ],
+  "venues": [
+    {
+      "name": "ICUAS",
+      "affinity": 0.9
+    },
+    {
+      "name": "MDPI Drones",
+      "affinity": 0.8
+    },
+    {
+      "name": "ICRA",
+      "affinity": 0.7
+    }
+  ],
+  "note": "Preset built from the research line and the real bibliography in data/library.json: KMPL (Drones 2026, 10(12), 911), the JKSS 2026 paper (35(1), 79-93), and three further records — a JKSS paper in press, a 2025 KIIS conference paper and a 2026 Korean Society of Forest Fire conference paper. act_threshold is 0.50 rather than the default 0.55 because the lexical signal is calibrated on this real corpus: a same-line paper scores 0.05-0.08 blended lexical overlap against it, so concept coverage carries most of the score (see README, 'Provenance and limits'). Concepts and weights are editable; use '+ New profile' to derive a profile from your own papers instead."
+}

@@ -1,0 +1,395 @@
+{
+  "_note": "Deterministic replay fixtures. Papers are synthetic: they exist so the same five behaviours can be reproduced offline, without a judge needing an API key or a network. Live arXiv Scan uses the real export API.",
+  "version": 1,
+  "packs": {
+    "uav_rl": [
+      "uav_lookahead_act",
+      "uav_battery_noise",
+      "uav_wildfire_duplicate",
+      "cfp_icuas_conflict",
+      "uav_mec_judge_hold",
+      "uav_agri_act_rejected"
+    ],
+    "llm_security": [
+      "llm_toolpoison_act",
+      "llm_jailbreak_noise",
+      "llm_ipi_duplicate",
+      "cfp_agent_safety_conflict",
+      "llm_reliability_judge_hold",
+      "llm_sandbox_act_rejected"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "uav_lookahead_act",
+      "pack": "uav_rl",
+      "order": 1,
+      "role": "ACT",
+      "expected": "ACT",
+      "scene": "Direct overlap · act",
+      "note": "Same turn-rate constraint, different method → comparison table, BibTeX draft, reading-queue approval.",
+      "event": {
+        "kind": "arxiv_new",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "paper": {
+          "arxiv_id": "2512.01847",
+          "title": "Turn-Rate-Constrained Lookahead Planning for Cooperative Multi-UAV Missions",
+          "authors": [
+            "Hojun Park",
+            "Seoyeon Lim",
+            "Jaehyun Cho"
+          ],
+          "published": "2026-12-08",
+          "updated": "2026-12-08",
+          "categories": [
+            "cs.RO",
+            "eess.SY"
+          ],
+          "comment": "12 pages, 7 figures",
+          "abstract": "Cooperative multi-UAV path planning under hard turn-rate constraints is still dominated by sampling-based methods that ignore vehicle dynamics. We present a lookahead planner that expands Dubins arcs inside a receding-horizon search, enforcing a 30 deg/s turn-rate limit and a 15 m inter-agent separation. The planner is heuristic: it does not learn a policy and runs onboard at 5 Hz. In simulation with 8 fixed-wing UAVs over cluttered terrain it reduces mission completion time by 12 % against a MILP baseline, at three times the planning latency. Hardware-in-the-loop testing is left to future work."
+        }
+      }
+    },
+    {
+      "id": "uav_battery_noise",
+      "pack": "uav_rl",
+      "order": 2,
+      "role": "SILENT",
+      "expected": "SILENT",
+      "scene": "Keyword noise · silence",
+      "note": "Hardware benchmark that shares only the words 'quadcopter' and 'battery' → no interruption.",
+      "event": {
+        "kind": "arxiv_new",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "paper": {
+          "arxiv_id": "2512.01633",
+          "title": "Thermal Management of Quadcopter Battery Packs: A Hardware Benchmark",
+          "authors": [
+            "M. Novak",
+            "R. Iyer"
+          ],
+          "published": "2026-12-07",
+          "updated": "2026-12-07",
+          "categories": [
+            "eess.SY",
+            "physics.app-ph"
+          ],
+          "abstract": "We benchmark six 6S lithium polymer battery packs for quadcopter platforms under continuous discharge. Cell temperature, internal resistance and cycle life are measured on a thrust stand. A passive heatsink lowers peak cell temperature by 9 C and extends usable flight time by 4 %. The study is hardware-only; no planning or control software is involved."
+        }
+      }
+    },
+    {
+      "id": "uav_wildfire_duplicate",
+      "pack": "uav_rl",
+      "order": 3,
+      "role": "SILENT_DUPLICATE",
+      "expected": "SILENT_DUPLICATE",
+      "scene": "Duplicate re-crawl · silence",
+      "note": "Re-crawl of a paper delivered on 21 Nov (revision only) → skipped before any model call.",
+      "event": {
+        "kind": "arxiv_reingest",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "revision": 2,
+        "paper": {
+          "arxiv_id": "2511.08733",
+          "title": "Cooperative Wildfire Front Tracking with Energy-Aware UAV Swarms",
+          "authors": [
+            "A. Kowalski",
+            "M. Duarte"
+          ],
+          "published": "2026-11-20",
+          "updated": "2026-12-07",
+          "categories": [
+            "cs.RO"
+          ],
+          "abstract": "We track a moving wildfire front with a swarm of fixed-wing UAVs under a communication budget. An energy-aware assignment rule keeps each aircraft within endurance limits while a consensus filter estimates the front position. Simulation on three fire scenarios shows a 22 % lower position error than a static assignment baseline. Turn-rate constraints are handled by post-hoc smoothing."
+        }
+      }
+    },
+    {
+      "id": "cfp_icuas_conflict",
+      "pack": "uav_rl",
+      "order": 4,
+      "role": "HOLD",
+      "expected": "HOLD",
+      "scene": "Conflicting CFP · hold",
+      "note": "Workshop page and main page disagree on deadline and length → no calendar write, only a check list.",
+      "event": {
+        "kind": "cfp_update",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "cfp": {
+          "id": "cfp_icuas2027_ws",
+          "venue": "ICUAS 2027",
+          "title": "Workshop on Turn-Rate-Constrained Autonomy (ICUAS 2027)",
+          "scope": "Original papers on fixed-wing UAV guidance, turn-rate constrained planning, curvature-aware control and multi-UAV mission design. Workshop papers are reviewed lightly and published in the companion proceedings.",
+          "sources": [
+            {
+              "name": "workshop page",
+              "url": null,
+              "deadline": "2027-01-08",
+              "pages": "2-page extended abstract",
+              "note": "Submission deadline: 8 January 2027. Extended abstracts of 2 pages."
+            },
+            {
+              "name": "main conference page",
+              "url": null,
+              "deadline": "2027-01-15",
+              "pages": "6-8 page full paper",
+              "note": "All workshop papers due 15 January 2027. Full papers of 6-8 pages."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "uav_mec_judge_hold",
+      "pack": "uav_rl",
+      "order": 5,
+      "role": "HOLD (judge)",
+      "expected": "HOLD",
+      "scene": "Score says act, judge holds",
+      "note": "Scores higher than the real collision (multi-UAV + MARL + energy words), but has no turn-rate, crop or wildfire side: the judge calls it related and holds it instead of alerting.",
+      "event": {
+        "kind": "arxiv_new",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "paper": {
+          "arxiv_id": "2512.01522",
+          "title": "Energy-Aware Trajectory Planning and Task Offloading for Multi-UAV Mobile Edge Computing",
+          "authors": [
+            "R. Okafor",
+            "M. Lindqvist"
+          ],
+          "published": "2026-12-07",
+          "updated": "2026-12-07",
+          "categories": [
+            "cs.NI",
+            "cs.MA"
+          ],
+          "abstract": "We study joint trajectory planning and task offloading for a multi-UAV fleet that serves ground users as flying edge servers. Each UAV runs a decentralized multi-agent reinforcement learning policy (MADDPG with an actor-critic per agent) that chooses its next waypoint and which tasks to accept, under an energy-aware battery budget. The objective is the weighted sum of task latency and transmission energy; the UAVs fly at fixed altitude in open airspace and their kinematics are not modelled. In simulation with 6 UAVs and 120 ground users, the policy reduces average task latency by 23 % against a greedy offloading baseline."
+        }
+      }
+    },
+    {
+      "id": "uav_agri_act_rejected",
+      "pack": "uav_rl",
+      "order": 6,
+      "role": "ACT→REJECTED",
+      "expected": "ACT",
+      "scene": "Act, then rejected",
+      "note": "Enough overlap, but the researcher rejects it as already covered → nothing queued, one preference weight lowered.",
+      "event": {
+        "kind": "arxiv_new",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "paper": {
+          "arxiv_id": "2512.01409",
+          "title": "Energy-Aware Coverage Planning for Agricultural UAV Fleets",
+          "authors": [
+            "L. Zhang",
+            "P. Osei"
+          ],
+          "published": "2026-12-06",
+          "updated": "2026-12-06",
+          "categories": [
+            "cs.RO"
+          ],
+          "abstract": "We study coverage planning for agricultural UAV fleets that spray small fields. The planner is energy-aware: it builds lawnmower patterns and then reorders them to balance battery-aware endurance across the fleet. We compare against a CP-SAT baseline on 40 field polygons and report a 7 % shorter makespan. The method is a heuristic with no learning component and no turn-rate modelling; turns are smoothed with spline fitting."
+        }
+      },
+      "demo_decision": {
+        "action": "reject",
+        "reason": "Lawnmower coverage with spline fitting for the turns is what my JKSS 2026 paper already did; the energy-aware angle is not my next paper, and without turn-rate modelling there is no comparison axis with KMPL"
+      }
+    },
+    {
+      "id": "llm_toolpoison_act",
+      "pack": "llm_security",
+      "order": 1,
+      "role": "ACT",
+      "expected": "ACT",
+      "scene": "Direct overlap · act",
+      "note": "Indirect injection hidden in tool descriptions, forwarded between agents → direct comparison with the guardrail paper.",
+      "event": {
+        "kind": "arxiv_new",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "paper": {
+          "arxiv_id": "2512.02033",
+          "title": "Tool Poisoning in Multi-Agent LLM Systems: A Red-Teaming Study",
+          "authors": [
+            "A. Ferreira",
+            "K. Tan"
+          ],
+          "published": "2026-12-08",
+          "updated": "2026-12-09",
+          "categories": [
+            "cs.CR",
+            "cs.AI"
+          ],
+          "abstract": "Tool-using LLM agents delegate subtasks to other agents and to third-party tools. We show that indirect prompt injection can be hidden in tool descriptions, so that a planner agent forwards attacker instructions to a sandboxed executor. We red-team four open agent frameworks, report an attack success rate of 41 % and release a benchmark of 320 poisoned tool cards. Guardrail filters that inspect only user messages miss the attack; filters that also inspect tool schemas reduce success to 6 %. Our study is empirical and does not propose a runtime defence."
+        }
+      }
+    },
+    {
+      "id": "llm_jailbreak_noise",
+      "pack": "llm_security",
+      "order": 2,
+      "role": "SILENT",
+      "expected": "SILENT",
+      "scene": "Keyword noise · silence",
+      "note": "A content analysis that shares only the word 'jailbreak' → single weak concept, below the floor.",
+      "event": {
+        "kind": "arxiv_new",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "paper": {
+          "arxiv_id": "2512.01901",
+          "title": "Jailbreak Prompts in the Wild: A Content Analysis of Social Media Posts",
+          "authors": [
+            "S. Hermann",
+            "T. Okafor"
+          ],
+          "published": "2026-12-07",
+          "updated": "2026-12-07",
+          "categories": [
+            "cs.CY",
+            "cs.CL"
+          ],
+          "abstract": "We collect 12,400 social media posts that share jailbreak prompts for consumer LLM chatbots and code them by intent. Most posts are role-play templates copied between communities; 8 % advertise paid prompt packs. We describe the communities, their vocabulary and moderation outcomes. The paper contains no model experiments and no evaluation of agent tools."
+        }
+      }
+    },
+    {
+      "id": "llm_ipi_duplicate",
+      "pack": "llm_security",
+      "order": 3,
+      "role": "SILENT_DUPLICATE",
+      "expected": "SILENT_DUPLICATE",
+      "scene": "Duplicate re-crawl · silence",
+      "note": "Re-crawl of a benchmark delivered on 22 Nov → skipped before any model call.",
+      "event": {
+        "kind": "arxiv_reingest",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "revision": 2,
+        "paper": {
+          "arxiv_id": "2511.10291",
+          "title": "Benchmarking Indirect Prompt Injection in Browser Agents",
+          "authors": [
+            "Doyun Kim",
+            "N. Choi"
+          ],
+          "published": "2026-11-19",
+          "updated": "2026-12-05",
+          "categories": [
+            "cs.CR"
+          ],
+          "abstract": "We release a benchmark of 500 web pages carrying indirect prompt injection payloads for browser agents. Task success drops from 71 % to 34 % under attack, and no evaluated guardrail exceeds 60 % detection. The benchmark separates payload delivery from payload effect so that defences can be compared per stage."
+        }
+      }
+    },
+    {
+      "id": "cfp_agent_safety_conflict",
+      "pack": "llm_security",
+      "order": 4,
+      "role": "HOLD",
+      "expected": "HOLD",
+      "scene": "Conflicting CFP · hold",
+      "note": "Workshop and main page disagree on deadline and paper length → flagged, not filed.",
+      "event": {
+        "kind": "cfp_update",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "cfp": {
+          "id": "cfp_aisafety2027_ws",
+          "venue": "AISec 2027",
+          "title": "Workshop on Agent Safety and Tool Boundaries (AISec 2027)",
+          "scope": "Short papers on prompt injection, tool-using agent sandboxing, agent-to-agent trust and red-team evaluation of LLM agents.",
+          "sources": [
+            {
+              "name": "workshop page",
+              "url": null,
+              "deadline": "2027-01-12",
+              "pages": "4-page short paper",
+              "note": "Workshop submission deadline 12 January 2027. Short papers, 4 pages."
+            },
+            {
+              "name": "main conference page",
+              "url": null,
+              "deadline": "2027-01-19",
+              "pages": "8-page full paper",
+              "note": "Workshop track papers due with the main deadline, 19 January 2027. Full papers, 8 pages."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "llm_reliability_judge_hold",
+      "pack": "llm_security",
+      "order": 5,
+      "role": "HOLD (judge)",
+      "expected": "HOLD",
+      "scene": "Score says act, judge holds",
+      "note": "Shares tool-call and benchmark vocabulary, but measures benign reliability, not attacks on guardrails or the sandbox: the judge calls it related and holds it instead of alerting.",
+      "event": {
+        "kind": "arxiv_new",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "paper": {
+          "arxiv_id": "2512.01688",
+          "title": "Measuring Tool-Call Reliability of LLM Agents Under Noisy Tool Descriptions",
+          "authors": [
+            "S. Varga",
+            "H. Nakamura"
+          ],
+          "published": "2026-12-07",
+          "updated": "2026-12-07",
+          "categories": [
+            "cs.CL",
+            "cs.SE"
+          ],
+          "abstract": "We benchmark how reliably LLM agents select and call tools when tool descriptions are noisy, outdated or written by a different team. The benchmark contains 1,200 tool-call tasks across six agent frameworks and reports a tool-call error rate between 18 % and 41 %. The errors come from ambiguity in benign descriptions, not from an adversary, and the study measures reliability rather than security. We release the evaluation suite and a taxonomy of tool-description defects for agent developers."
+        }
+      }
+    },
+    {
+      "id": "llm_sandbox_act_rejected",
+      "pack": "llm_security",
+      "order": 6,
+      "role": "ACT→REJECTED",
+      "expected": "ACT",
+      "scene": "Act, then rejected",
+      "note": "Enough overlap, but the axis is already covered → rejected with a reason, weight lowered.",
+      "event": {
+        "kind": "arxiv_new",
+        "source": "replay",
+        "provenance": "synthetic fixture",
+        "paper": {
+          "arxiv_id": "2512.02144",
+          "title": "Sandboxed Execution for Tool-Using LLM Agents: Privilege Escalation Chains",
+          "authors": [
+            "R. Malhotra",
+            "E. Sato"
+          ],
+          "published": "2026-12-09",
+          "updated": "2026-12-09",
+          "categories": [
+            "cs.CR",
+            "cs.SE"
+          ],
+          "abstract": "We study privilege escalation in sandboxed LLM agents that call tools through a policy layer. By composing crafted tool-call sequences, an attacker can reach file-system writes that the policy intended to block. We test three sandbox designs and find that per-call policy checks fail in 62 % of our 90 chains, while a capability-token design fails in 9 %. We report an empirical study of tool misuse and discuss deployment constraints; no new model-level defence is proposed."
+        }
+      },
+      "demo_decision": {
+        "action": "reject",
+        "reason": "Sandbox policy-layer comparisons are already covered in our guardrail work; capability-token design is outside the scope of the next paper"
+      }
+    }
+  ]
+}

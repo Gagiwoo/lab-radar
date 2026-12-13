@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab-radar"
+version = "0.1.0"
+description = "Personal research & CFP radar: only the preprints that collide with your work, everything else stays quiet."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+  "fastapi>=0.110,<1",
+  "uvicorn>=0.27,<1",
+]
+
+[project.optional-dependencies]
+# The core judgement task runs on Deep Agents, so the default install carries it.
+llm = [
+# Tested with langgraph 1.3, langchain-core 1.9, langchain-anthropic 1.9, deepagents 0.7.49.
+  "langgraph>=1.0,<2",
+  "langgraph-checkpoint-sqlite>=3.0,<4",
+  "langchain-core>=1.0,<2",
+  "langchain-anthropic>=1.0,<2",
+  "deepagents>=0.7.49,<0.8",
+]
+# Kept so an older `pip install -e ".[deep]"` still resolves.
+deep = ["deepagents>=0.7.49,<0.8"]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[project.scripts]
+lab-radar = "lab_radar.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]

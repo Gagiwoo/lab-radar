@@ -1,0 +1,306 @@
+{
+  "profile": "uav_rl",
+  "note": "Hand-written probe abstracts for the UAV RL profile, not arXiv records. 'collides' cases describe the researcher's problem (several UAVs, a turn-rate-type limit, planning) in varied wording; 'noise' cases share its vocabulary without being on it. Written by the authors of this repo, partly from a reviewer's probes, so they measure the scorer's reach, not an unbiased recall. `lab-radar eval` runs them offline with the deterministic judge. Cases marked split=tuning were used while widening the UAV facets; cases marked split=held_out were written after the facets were frozen and were not used to tune anything. The 24 later held_out cases (source: 'written blind') were written by a separate writer that never saw the profile or its facets; they were added after the facets were frozen and nothing was tuned on them.",
+  "cases": [
+    {
+      "expect": "collides",
+      "title": "Multi-UAV Path Planning with Turn-Rate Constraints",
+      "abstract": "We propose multi-UAV path planning under a turn-rate constraint using motion primitives and lookahead search. Simulation with 15 UAVs and four dynamics models shows fewer collisions than baselines across 30 seeds.",
+      "split": "tuning"
+    },
+    {
+      "expect": "collides",
+      "title": "Dubins-Constrained Cooperative Routing for Fixed-Wing Aircraft Formations",
+      "abstract": "We address cooperative routing of a formation of fixed-wing aircraft whose heading change is limited by a maximum bank angle. A lookahead tree search over motion primitives selects conflict-free manoeuvres for all vehicles. Monte Carlo simulation with 20 aircraft shows fewer near misses than ORCA and potential fields.",
+      "split": "tuning"
+    },
+    {
+      "expect": "collides",
+      "title": "Collision Avoidance for Drone Swarms under Limited Yaw Rate",
+      "abstract": "Each drone in a swarm can only change heading at a limited yaw rate, which makes reactive avoidance infeasible. We present a planner that searches short sequences of feasible manoeuvres for every vehicle and picks the safest. Experiments with 15 simulated vehicles and 30 random seeds show a lower collision rate than velocity obstacle baselines.",
+      "split": "tuning"
+    },
+    {
+      "expect": "collides",
+      "title": "Curvature-Bounded Coordination of Several Fixed-Wing Drones",
+      "abstract": "We study how a team of fixed-wing drones can coordinate routes when each aircraft has a minimum turning radius. We propose a receding-horizon search over motion primitives that respects the bounded curvature of each vehicle. In simulation with 12 aircraft the approach cuts collisions by 40 % compared with velocity obstacles.",
+      "split": "tuning"
+    },
+    {
+      "expect": "collides",
+      "title": "Kinodynamic Trajectory Planning for UAV Teams in Cluttered Airspace",
+      "abstract": "We plan trajectories for a UAV team in cluttered airspace subject to kinodynamic limits on turn rate and acceleration. A sampling-free lookahead expands feasible arcs for every vehicle and resolves conflicts by priority. In simulation with 10 UAVs the method shortens mission time by 9 % against a MILP planner.",
+      "split": "tuning"
+    },
+    {
+      "expect": "collides",
+      "title": "Turn-Radius-Aware Multi-Agent Reinforcement Learning for UAV Fleet Navigation",
+      "abstract": "We train a multi-agent reinforcement learning policy for a UAV fleet in which every aircraft respects a minimum turning radius. The policy proposes manoeuvres that a feasibility filter projects onto bounded-curvature arcs. Over 30 seeds with 15 UAVs it reduces collisions relative to MAPPO without the filter.",
+      "split": "tuning"
+    },
+    {
+      "expect": "collides",
+      "title": "Coverage Planning for Agricultural UAV Swarms with Turning Limits",
+      "abstract": "Agricultural spraying with a UAV swarm wastes time in turns because fixed-wing sprayers have a limited turn rate. We plan coverage paths for multiple UAVs that respect this limit and minimise overlap between field strips. Field-scale simulation with six UAVs shows 11 % shorter missions than boustrophedon coverage.",
+      "split": "tuning"
+    },
+    {
+      "expect": "collides",
+      "title": "Wildfire Front Tracking by Multiple Fixed-Wing UAVs with Bank-Angle Limits",
+      "abstract": "We track a spreading wildfire front with multiple fixed-wing UAVs whose maneuvers are bounded by a maximum bank angle. A cooperative planner assigns perimeter segments and plans feasible loiter paths. In simulation the team keeps the fire front in view 23 % longer than independent orbits.",
+      "split": "tuning"
+    },
+    {
+      "expect": "noise",
+      "title": "A History of Multi-UAV Path Planning Patents and Turn-Rate Constraint Litigation",
+      "abstract": "This legal essay reviews patent disputes that mention multi-UAV path planning and a turn-rate constraint in their claims. We count court filings from 2001 to 2020 and discuss licensing costs. No algorithm, simulation or experiment is presented; the contribution is a legal taxonomy of twelve cases.",
+      "split": "tuning"
+    },
+    {
+      "expect": "noise",
+      "title": "Wildfire Insurance Pricing",
+      "abstract": "Insurers use drone swarm imagery for wildfire tracking and fire front damage claims, and mission planning of adjusters is expensive. We estimate a regression on 4,000 claims and find premiums rise 12 % after a wildfire. The paper is about actuarial pricing and insurance regulation only.",
+      "split": "tuning"
+    },
+    {
+      "expect": "noise",
+      "title": "A Survey of Quadcopter Path Planning Under Dubins Constraints in Popular Science Writing",
+      "abstract": "This survey reviews how popular science magazines describe quadcopter path planning. We count mentions of Dubins curves and the word constraint in 300 magazine articles. No algorithm is proposed and no experiment is run; results are a content analysis of journalism.",
+      "split": "tuning"
+    },
+    {
+      "expect": "noise",
+      "title": "Thermal Design of Fixed-Wing UAV Battery Bays",
+      "abstract": "We measure cell temperature in the battery bay of a fixed-wing UAV during climb and cruise. A redesigned heatsink lowers peak temperature by 7 C. No planning or control software is involved.",
+      "split": "tuning"
+    },
+    {
+      "expect": "noise",
+      "title": "Turn-Rate Limits in Human Driving: A Naturalistic Study",
+      "abstract": "We analyse turn rate and lateral acceleration of 300 human drivers on urban roads. Drivers limit their yaw rate more strongly in rain. The study informs comfort models for passenger cars and does not involve aerial vehicles.",
+      "split": "tuning"
+    },
+    {
+      "expect": "noise",
+      "title": "Protein Folding with Diffusion Models",
+      "abstract": "We train a diffusion model for protein structure prediction. The model is evaluated on CASP15 targets and improves the median GDT score by four points over the baseline.",
+      "split": "tuning"
+    },
+    {
+      "expect": "noise",
+      "title": "Single-Quadcopter Visual Odometry in GPS-Denied Warehouses",
+      "abstract": "We estimate the pose of a single quadcopter indoors from a monocular camera and an IMU. A learned feature tracker reduces drift by 18 % on warehouse sequences. Planning is out of scope; the drone is flown manually.",
+      "split": "tuning"
+    },
+    {
+      "expect": "noise",
+      "title": "Regulating Drone Delivery: Airspace Policy in Three Cities",
+      "abstract": "We compare municipal rules for drone delivery fleets in three cities, including route approval and noise limits. Interviews with 40 regulators show that permits take a median of 9 months. The paper offers policy recommendations and no technical method.",
+      "split": "tuning"
+    },
+    {
+      "expect": "collides",
+      "title": "Decentralized Lookahead Deconfliction for Fixed-Wing Swarms",
+      "abstract": "Fixed-wing vehicles in a swarm cannot stop or turn sharply, so deconfliction must respect each airframe's turn-rate bound. We propose a decentralized lookahead scheme in which every UAV evaluates a small library of feasible arcs and broadcasts its choice. Simulations with 25 vehicles show zero separation violations where reactive methods fail.",
+      "split": "held_out"
+    },
+    {
+      "expect": "collides",
+      "title": "Minimum-Time Cooperative Search with Curvature-Limited Aircraft",
+      "abstract": "A group of curvature-limited aircraft must search a region for targets as quickly as possible. We formulate cooperative path planning with Dubins vehicles and solve it with a rolling-horizon heuristic. Across 50 random maps with eight aircraft the plans finish the search 14 % sooner than a lawnmower baseline.",
+      "split": "held_out"
+    },
+    {
+      "expect": "collides",
+      "title": "Learning Feasible Maneuvers for Multi-Drone Pursuit under Turn Constraints",
+      "abstract": "We study pursuit with several drones whose turning is constrained by their dynamics. Each pursuer runs a learned policy whose actions are restricted to kinematically feasible maneuvers. With four pursuers in simulation the capture time drops by a fifth compared with an unconstrained policy that is projected afterwards.",
+      "split": "held_out"
+    },
+    {
+      "expect": "noise",
+      "title": "Turn-Rate Estimation for Ship Collision Avoidance",
+      "abstract": "We estimate the rate of turn of cargo ships from AIS messages and use it to predict close encounters in a harbour. The estimator reduces false collision alarms by 30 %. The study concerns maritime traffic only.",
+      "split": "held_out"
+    },
+    {
+      "expect": "noise",
+      "title": "Path Planning for a Single Indoor Delivery Robot",
+      "abstract": "We plan paths for one wheeled delivery robot in office corridors using A* on an occupancy grid. Field tests over 200 deliveries show a 6 % shorter travel time. No aerial vehicles or multi-robot coordination are involved.",
+      "split": "held_out"
+    },
+    {
+      "expect": "noise",
+      "title": "Public Attitudes Toward Drone Swarms at Light Shows",
+      "abstract": "We survey 1,200 spectators about drone swarm light shows and their perceived safety. Most respondents rate the shows as safe and enjoyable. The study is a social science survey without any planning or control component.",
+      "split": "held_out"
+    },
+    {
+      "expect": "collides",
+      "title": "Cooperative Search and Rescue with Fixed-Wing UAV Teams via Multi-Agent Reinforcement Learning over Dubins Paths",
+      "abstract": "Wide-area search after natural disasters benefits from fixed-wing drones, whose endurance far exceeds that of multirotors. However, their minimum turning radius means that waypoint sequences produced by standard planners are often not flyable. We propose a multi-agent reinforcement learning framework in which each aircraft selects among Dubins-feasible path segments while sharing a probabilistic map of where survivors may be located. Experiments with up to twenty simulated UAVs show that our policies locate targets 23% faster than a lawnmower baseline and generalize to unseen terrain.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "Bank-Angle-Aware Coverage Planning for Fleets of Agricultural Survey Aircraft",
+      "abstract": "Precision agriculture increasingly relies on small aircraft to image large fields at high resolution. We study coverage planning for a fleet of fixed-wing platforms whose bank angle, and therefore turn rate, is limited by airframe and camera stabilization requirements. Field partitioning and turn sequencing are learned jointly with a centralized-critic actor-critic method, which rewards complete coverage while penalizing wasted headland turns. On orthomosaic-derived maps of twelve farms, the learned planner reduces total flight time by 17% relative to boustrophedon decomposition with independently planned turns.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "Graph Attention Policies for Non-Holonomic Multi-Aircraft Wildfire Monitoring",
+      "abstract": "Tracking the perimeter of an active wildfire requires several aircraft to revisit a moving boundary while keeping safe separation from one another. We model each vehicle as a non-holonomic agent with constant airspeed and bounded heading rate, and train decentralized graph attention policies with proximal policy optimization. The attention mechanism lets each aircraft reason about its neighbors' intended turns without explicitly communicating plans. In a high-fidelity fire spread simulator, the approach maintains 40% lower perimeter staleness than potential-field and auction-based baselines across team sizes from four to sixteen.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "Curvature-Constrained Cooperative Exploration of Unknown Environments with Learned Frontier Selection",
+      "abstract": "Frontier-based exploration is a standard tool for mapping unknown areas, but most multi-robot variants assume that robots can reach any frontier along a shortest path. We revisit cooperative exploration for aerial teams whose paths must respect a maximum curvature. A learned value function scores candidate frontiers by expected information gain per unit of curvature-feasible path length, and a lightweight negotiation step prevents redundant assignments. Simulated mapping missions with eight vehicles yield more complete maps under a fixed time budget than geometric frontier assignment.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "Learning Decentralized Patrolling Strategies for Persistent Environmental Monitoring",
+      "abstract": "Persistent monitoring of lakes and coastlines requires repeated visits to regions whose importance changes over time. We formulate decentralized patrolling as a partially observable stochastic game and train agents with a recurrent multi-agent actor-critic that conditions on a shared idleness map. Because our platforms are small airplanes that cannot pivot in place, each agent's action space consists of short arcs whose radius is bounded from below. Results on algal bloom monitoring scenarios with ten agents show improved worst-case idleness over partition-based patrolling.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "Kinodynamically Feasible Multi-Agent Trajectory Planning for Long-Range Medical Delivery",
+      "abstract": "Delivering medical supplies to remote clinics favors fixed-wing drones, yet coordinating many such vehicles through shared corridors remains difficult. We present a sampling-based planner that guarantees kinodynamic feasibility for each aircraft, including limits on roll rate and load factor, and resolves inter-vehicle conflicts through prioritized replanning. A neural heuristic, trained by reinforcement learning on historical demand, guides tree expansion toward promising departure times and routes. In simulated operations over a 200 km^2 region with up to 25 aircraft, the planner eliminates loss-of-separation events while cutting average delivery time by 12%.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "Cooperative Ocean Front Sampling with Teams of Small Airplanes",
+      "abstract": "Oceanographers need dense measurements across sharp temperature fronts, which move and deform over the course of hours. We study how a group of small, battery-powered airplanes can share this sampling task. Each aircraft must maintain forward speed to stay aloft and can change heading only gradually, so a sudden decision to reverse course costs a wide loop and significant time. We train a shared policy with multi-agent reinforcement learning that anticipates these loops when choosing where to fly next, and show in a coupled ocean-atmosphere simulation that it captures front structure more accurately than greedy and lawnmower strategies.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "Communication-Aware Coverage with Intermittent Connectivity in Multi-Robot Aerial Mapping",
+      "abstract": "Large mapping missions often exceed the radio range between vehicles, forcing robots to periodically rendezvous to exchange data. We propose a coverage planner that trades off exploration of new area against the cost of returning within range of teammates, using a learned estimate of map value under delayed sharing. The vehicles in our study are fixed-wing, with a minimum turning radius of 25 m, which we encode directly in the rendezvous planner. Simulations of post-flood mapping show that the method delivers usable maps to the ground station sooner than periodic-rendezvous and always-connected baselines.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "Lookahead over Motion Primitives for Scalable Multi-UAV Path Planning",
+      "abstract": "Planning for many aircraft simultaneously quickly becomes intractable when each vehicle's dynamics are modeled faithfully. We introduce a receding-horizon planner that expands a small library of flyable motion primitives, such as straight segments and constant-rate turns, and uses a learned value network to evaluate leaf nodes. Because the primitives already respect each airframe's turn-rate limit, every returned plan is directly executable. We evaluate on disaster-area mapping with teams of up to 30 vehicles and several dynamics models, reporting results over 20 random seeds.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "AeroMARL: A Benchmark Suite for Multi-Agent Reinforcement Learning in Aerial Robotics",
+      "abstract": "Progress in multi-agent reinforcement learning for aerial robots is hampered by the lack of standardized, reproducible environments. We release AeroMARL, a suite of twelve tasks spanning cooperative coverage, target search, package delivery and formation keeping, with vectorized simulation that runs thousands of agents on a single GPU. Several tasks use a fixed-wing dynamics model with saturated yaw rate, so policies must plan routes that respect a minimum turn radius. We benchmark six popular algorithms and find that methods excelling on point-mass tasks degrade substantially under these constraints.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "Learning Coordinated Turns in Multi-Aircraft Atmospheric Sampling Missions",
+      "abstract": "Measuring boundary-layer turbulence over a region requires several aircraft to fly interleaved patterns at different altitudes. We propose a hierarchical approach in which a high-level multi-agent policy assigns sampling lanes and a low-level controller executes coordinated turns at the lane ends. The policy is trained with the turning performance of each airframe in the loop, so lane spacing and ordering adapt to how tightly each aircraft can reverse direction. Simulations calibrated with data from a campaign of four small uncrewed aircraft show reduced dead time and better spatial coverage than fixed racetrack patterns.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "collides",
+      "title": "Reinforcement Learning for Dynamic Task Allocation in Heterogeneous Drone Fleets for Disaster Assessment",
+      "abstract": "After earthquakes, emergency agencies must rapidly assess damage across a city using whatever drones are available. We present a learning-based task allocation method that assigns inspection sites to vehicles as new requests arrive, using a transformer encoder over the set of open tasks and agents. Travel costs are computed along heading-dependent shortest paths, since most of the fleet consists of fixed-wing aircraft whose sharpest possible turn spans tens of meters. Compared with mixed-integer replanning, the policy achieves near-identical coverage at a fraction of the computation time in simulated deployments with fifteen vehicles.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Turn-Radius-Constrained Path Planning for a Fixed-Wing UAV Inspecting Power Lines with Deep Reinforcement Learning",
+      "abstract": "Inspecting long transmission corridors is well suited to fixed-wing drones, but the aircraft's minimum turning radius complicates planning around towers and terrain. We train a deep reinforcement learning agent that outputs Dubins-compatible waypoints for a single aircraft, using a reward that balances inspection quality, flight time and terrain clearance. Because the corridor is inspected by one vehicle at a time, the method focuses on terrain-aware feasibility rather than coordination. Flight tests on a 14 km line segment confirm that the learned planner produces smoother and shorter paths than a sampling-based baseline.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Multi-Agent Reinforcement Learning for Non-Holonomic Ground Robot Teams in Warehouse Coverage",
+      "abstract": "Autonomous inventory scanning requires several mobile robots to cover warehouse aisles efficiently. Our robots are differential-drive platforms with bounded curvature at speed, which we model explicitly in a decentralized multi-agent reinforcement learning policy. Agents share a coarse occupancy map and learn to avoid aisle congestion without a central scheduler. In a simulated distribution center with twelve robots, coverage time decreases by 21% compared with a cellular decomposition baseline, and real-robot experiments with four units confirm the trends.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Decentralized Quadrotor Swarm Navigation through Dense Forests with Learned Policies",
+      "abstract": "Flying a swarm through a forest canopy is useful for ecological surveys but requires agile, collision-free navigation. We train a decentralized policy with multi-agent reinforcement learning that maps depth images and neighbor states directly to velocity commands for each quadrotor. Since multirotors can hover and change direction along any axis, the policy exploits sharp evasive maneuvers that would be infeasible for winged aircraft. Simulations with 32 quadrotors and outdoor trials with six vehicles show high success rates in densely wooded plots.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Q-Learning-Based Adaptive Routing for Flying Ad Hoc Networks",
+      "abstract": "Flying ad hoc networks formed by multiple UAVs suffer from frequent link breakage due to high node mobility. We propose a Q-learning routing protocol in which each node learns forwarding decisions from link quality, residual energy and neighbor velocity estimates. The protocol is agnostic to how the vehicles' trajectories are planned and treats their motion as exogenous. NS-3 simulations with up to 50 nodes show an improved packet delivery ratio and lower end-to-end delay compared with AODV and OLSR.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Deep Reinforcement Learning for Battery Swapping Schedules in Drone Delivery Networks",
+      "abstract": "Commercial drone delivery depends on keeping enough charged batteries available at depots during demand peaks. We formulate battery swapping and charging as a Markov decision process and solve it with a deep Q-network that accounts for time-varying electricity prices and battery degradation. Flight routes are taken as given from the operator's dispatch system. Using one year of order data from a suburban service area, the learned scheduler reduces energy costs by 14% and missed deliveries by 30% relative to threshold-based policies.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Active Viewpoint Selection for UAV-Based Crop Disease Detection via Reinforcement Learning",
+      "abstract": "Detecting early signs of crop disease from aerial images requires views at the right altitude and angle. We train a reinforcement learning agent that selects the next camera viewpoint for a multirotor based on the uncertainty of an onboard detector. The agent learns to descend toward and orbit suspicious patches while skipping healthy rows. On a dataset of 3,200 annotated flights over wheat fields, our method improves detection F1 by 9 points while shortening flights by 35%.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Multi-Ship Collision Avoidance under Turning-Rate Constraints with Multi-Agent Deep Reinforcement Learning",
+      "abstract": "Autonomous surface vessels must avoid collisions while complying with maritime traffic rules. Ships have a limited rate of turn and large inertia, so evasive maneuvers must begin well in advance. We train a multi-agent deep reinforcement learning policy in which each vessel respects its turning-rate limit, and COLREG-compliant behavior is encouraged through reward shaping. In busy harbor-approach scenarios with up to 16 vessels, the method reduces near-miss events compared with velocity obstacle methods.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Curvature-Aware Cooperative Merging for Connected Automated Vehicles",
+      "abstract": "On-ramp merging remains a bottleneck for automated driving in dense traffic. We propose a cooperative planning scheme in which connected vehicles negotiate gaps while each trajectory respects curvature and steering-rate limits derived from a kinematic bicycle model. A multi-agent actor-critic learns the negotiation strategy, while a model predictive controller enforces dynamic feasibility. Simulations in SUMO and CARLA show smoother merges and higher throughput than rule-based cooperative adaptive cruise control.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Scalable Trajectory Generation for Large-Scale Drone Light Shows",
+      "abstract": "Drone light shows require thousands of vehicles to transition between formations without collisions while preserving the visual design. We formulate formation transitions as an assignment problem followed by time-parameterized trajectory optimization with minimum separation constraints. A heuristic reordering step reduces the number of crossing paths, allowing shows of 5,000 drones to be planned in under a minute on a laptop. The system has been used in public performances, where it considerably reduced rehearsal time.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Toward Harmonized Rules for Beyond-Visual-Line-of-Sight Operations of Multiple Uncrewed Aircraft",
+      "abstract": "Commercial operators increasingly want a single remote pilot to supervise several uncrewed aircraft beyond visual line of sight. This paper compares the regulatory approaches of six aviation authorities to such one-to-many operations, focusing on risk assessment, detect-and-avoid requirements and pilot workload. We identify inconsistencies in how autonomy levels are defined and propose a common taxonomy aligned with the specific operations risk assessment methodology. Policy recommendations are discussed for agricultural spraying and infrastructure inspection use cases.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Deep Learning for Remote Sensing in Precision Agriculture: A Survey",
+      "abstract": "Remote sensing has become central to precision agriculture, supported by advances in deep learning for image analysis. This survey reviews more than 250 studies on crop classification, yield prediction, weed detection and soil moisture estimation from satellite, airborne and drone imagery. We organize methods by sensor modality and learning paradigm, and summarize public datasets and benchmarks. A short section notes emerging work on coordinating multiple UAVs for data collection, including platforms with limited maneuverability, but our focus remains on data analysis. We conclude with open challenges in label scarcity and domain shift.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    },
+    {
+      "expect": "noise",
+      "title": "Learning to Soar: Reinforcement Learning for Autonomous Thermal Exploitation in a Small Glider",
+      "abstract": "Exploiting rising air allows small uncrewed gliders to extend their endurance without additional energy. We train a reinforcement learning controller that decides when to enter, center and leave thermals based on onboard variometer readings. The policy commands bank angle directly, and the glider's limited roll rate is included in the training simulation. Flight experiments with a single 2.5 m glider show average climb rates within 10% of those achieved by an expert human pilot.",
+      "split": "held_out",
+      "source": "written blind (no access to the profile)"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+judge   deep_agent   profile uav_rl   mode scan (batches of 12, second look 3 per scan)
+
+  ok   tuning    collides HOLD             0.60  Multi-UAV Path Planning with Turn-Rate Constraints
+  ok   tuning    collides HOLD             0.48  Dubins-Constrained Cooperative Routing for Fixed-Wing Airc
+  ok   tuning    collides ACT              0.51  Collision Avoidance for Drone Swarms under Limited Yaw Rat
+  ok   tuning    collides ACT              0.53  Curvature-Bounded Coordination of Several Fixed-Wing Drone
+  ok   tuning    collides HOLD             0.50  Kinodynamic Trajectory Planning for UAV Teams in Cluttered
+  ok   tuning    collides ACT              0.73  Turn-Radius-Aware Multi-Agent Reinforcement Learning for U
+  ok   tuning    collides ACT              0.70  Coverage Planning for Agricultural UAV Swarms with Turning
+  ok   tuning    collides ACT              0.67  Wildfire Front Tracking by Multiple Fixed-Wing UAVs with B
+  ok   tuning    noise    SILENT           0.48  A History of Multi-UAV Path Planning Patents and Turn-Rate
+  ok   tuning    noise    SILENT           0.45  Wildfire Insurance Pricing
+  ok   tuning    noise    SILENT           0.24  A Survey of Quadcopter Path Planning Under Dubins Constrai
+  ok   tuning    noise    SILENT           0.15  Thermal Design of Fixed-Wing UAV Battery Bays
+  ok   tuning    noise    SILENT           0.23  Turn-Rate Limits in Human Driving: A Naturalistic Study
+  ok   tuning    noise    SILENT           0.04  Protein Folding with Diffusion Models
+  ok   tuning    noise    SILENT           0.03  Single-Quadcopter Visual Odometry in GPS-Denied Warehouses
+  ok   tuning    noise    SILENT           0.04  Regulating Drone Delivery: Airspace Policy in Three Cities
+  ok   held_out  collides HOLD             0.26  Decentralized Lookahead Deconfliction for Fixed-Wing Swarm (read anyway)
+  ok   held_out  collides HOLD             0.27  Minimum-Time Cooperative Search with Curvature-Limited Air (read anyway)
+  MISS held_out  collides SILENT           0.05  Learning Feasible Maneuvers for Multi-Drone Pursuit under 
+  ok   held_out  noise    SILENT           0.03  Turn-Rate Estimation for Ship Collision Avoidance
+  ok   held_out  noise    SILENT           0.04  Path Planning for a Single Indoor Delivery Robot
+  ok   held_out  noise    SILENT           0.03  Public Attitudes Toward Drone Swarms at Light Shows
+  ok   held_out  collides ACT              0.51  Cooperative Search and Rescue with Fixed-Wing UAV Teams vi
+  ok   held_out  collides HOLD             0.47  Bank-Angle-Aware Coverage Planning for Fleets of Agricultu
+  ok   held_out  collides HOLD             0.24  Graph Attention Policies for Non-Holonomic Multi-Aircraft  (read anyway)
+  ok   held_out  collides HOLD             0.26  Curvature-Constrained Cooperative Exploration of Unknown E (read anyway)
+  MISS held_out  collides SILENT           0.23  Learning Decentralized Patrolling Strategies for Persisten
+  ok   held_out  collides HOLD             0.45  Kinodynamically Feasible Multi-Agent Trajectory Planning f
+  ok   held_out  collides HOLD             0.24  Cooperative Ocean Front Sampling with Teams of Small Airpl (read anyway)
+  MISS held_out  collides SILENT           0.27  Communication-Aware Coverage with Intermittent Connectivit (read anyway)
+  ok   held_out  collides ACT              0.54  Lookahead over Motion Primitives for Scalable Multi-UAV Pa
+  ok   held_out  collides HOLD             0.49  AeroMARL: A Benchmark Suite for Multi-Agent Reinforcement 
+  MISS held_out  collides SILENT           0.06  Learning Coordinated Turns in Multi-Aircraft Atmospheric S
+  MISS held_out  collides SILENT           0.26  Reinforcement Learning for Dynamic Task Allocation in Hete
+  ok   held_out  noise    SILENT           0.30  Turn-Radius-Constrained Path Planning for a Fixed-Wing UAV (read anyway)
+  MISS held_out  noise    HOLD             0.46  Multi-Agent Reinforcement Learning for Non-Holonomic Groun
+  ok   held_out  noise    SILENT           0.23  Decentralized Quadrotor Swarm Navigation through Dense For
+  ok   held_out  noise    SILENT           0.24  Q-Learning-Based Adaptive Routing for Flying Ad Hoc Networ
+  ok   held_out  noise    SILENT           0.04  Deep Reinforcement Learning for Battery Swapping Schedules
+  ok   held_out  noise    SILENT           0.22  Active Viewpoint Selection for UAV-Based Crop Disease Dete (read anyway)
+  ok   held_out  noise    SILENT           0.26  Multi-Ship Collision Avoidance under Turning-Rate Constrai (read anyway)
+  MISS held_out  noise    HOLD             0.45  Curvature-Aware Cooperative Merging for Connected Automate
+  ok   held_out  noise    SILENT           0.05  Scalable Trajectory Generation for Large-Scale Drone Light (read anyway)
+  ok   held_out  noise    SILENT           0.01  Toward Harmonized Rules for Beyond-Visual-Line-of-Sight Op
+  ok   held_out  noise    SILENT           0.25  Deep Learning for Remote Sensing in Precision Agriculture: (read anyway)
+  ok   held_out  noise    SILENT           0.25  Learning to Soar: Reinforcement Learning for Autonomous Th (read anyway)
+
+tuning    collisions surfaced 8/8 · noise surfaced 0/8
+held_out  collisions surfaced 10/15 · noise surfaced 2/15

@@ -1,0 +1,155 @@
+{
+  "id": "llm_security",
+  "label": "LLM Security",
+  "display_name": "김도윤 (demo profile)",
+  "role": "LLM security & agent safety researcher",
+  "tagline": "Prompt injection · tool-using agent safety · red-teaming",
+  "my_method": "Guardrail instrumentation on tool schemas",
+  "my_constraint": "No user-message-only filters · sandbox boundary",
+  "my_evaluation": "320-case red-team suite · 4 frameworks",
+  "library_ids": [
+    "guardrail_chained_2026",
+    "ipi_bench_2026"
+  ],
+  "query": "all:\"prompt injection\" AND (all:\"agent\" OR all:\"tool\")",
+  "act_threshold": 0.55,
+  "hold_floor": 0.38,
+  "min_core_concepts": 2,
+  "collides_when": [
+    ["tool_attacks", "guardrails"],
+    ["tool_attacks", "agent_safety"]
+  ],
+  "concepts": [
+    {
+      "id": "tool_attacks",
+      "label": "Agent tool attacks",
+      "weight": 1.0,
+      "facets": [
+        [
+          "prompt injection",
+          "tool poisoning",
+          "tool-call",
+          "tool call attack",
+          "poisoned tool",
+          "tool description attack"
+        ],
+        [
+          "agent",
+          "llm",
+          "tool",
+          "assistant",
+          "function calling"
+        ]
+      ]
+    },
+    {
+      "id": "agent_safety",
+      "label": "Agent safety boundary",
+      "weight": 0.95,
+      "facets": [
+        [
+          "sandbox escape",
+          "sandbox boundary",
+          "privilege escalation",
+          "tool misuse",
+          "agent safety",
+          "attack surface",
+          "confused deputy"
+        ],
+        [
+          "agent",
+          "llm",
+          "tool",
+          "framework"
+        ]
+      ]
+    },
+    {
+      "id": "guardrails",
+      "label": "Guardrails & jailbreaks",
+      "weight": 0.85,
+      "facets": [
+        [
+          "guardrail",
+          "jailbreak",
+          "safety filter",
+          "content moderation",
+          "refusal"
+        ],
+        [
+          "llm",
+          "model",
+          "agent"
+        ]
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "Red-team evaluation",
+      "weight": 0.75,
+      "facets": [
+        [
+          "red-team",
+          "red teaming",
+          "benchmark",
+          "attack success rate",
+          "evaluation suite"
+        ],
+        [
+          "llm",
+          "agent",
+          "safety",
+          "attack"
+        ]
+      ]
+    },
+    {
+      "id": "multi_agent_security",
+      "label": "Multi-agent security",
+      "weight": 0.6,
+      "facets": [
+        [
+          "multi-agent",
+          "agent-to-agent",
+          "agent collusion",
+          "delegation chain"
+        ],
+        [
+          "security",
+          "attack",
+          "safety",
+          "trust"
+        ]
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "hardware",
+      "label": "robot / airframe hardware",
+      "terms": [
+        "battery pack",
+        "propeller",
+        "motor",
+        "airframe",
+        "heatsink",
+        "rotor"
+      ]
+    }
+  ],
+  "venues": [
+    {
+      "name": "AISec",
+      "affinity": 0.9
+    },
+    {
+      "name": "USENIX Security",
+      "affinity": 0.85
+    },
+    {
+      "name": "IEEE S&P",
+      "affinity": 0.8
+    }
+  ],
+  "note": "Secondary demo profile. Proves that swapping the profile re-scores the same paper."
+}

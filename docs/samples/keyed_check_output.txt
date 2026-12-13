@@ -1,0 +1,18 @@
+judge   deep_agent  (auto → deep agents · claude-sonnet-5-5)
+profile UAV RL  ·  run run_15a875e3abc7
+
+  ACT               OK   deep_agent  ·  Turn-Rate-Constrained Lookahead Planning for Cooperative Mul
+                         model rounds 3  ·  tokens 20319 in / 1433 out  ·  quotes 3/3 verbatim
+                         tools read_paper, list_my_work, read_my_work
+  SILENT            no model call  ·  Thermal Management of Quadcopter Battery Packs: A Hardware B
+  SILENT_DUPLICATE  no model call  ·  Cooperative Wildfire Front Tracking with Energy-Aware UAV Sw
+  HOLD              no model call  ·  Workshop on Turn-Rate-Constrained Autonomy (ICUAS 2027)
+  HOLD              OK   deep_agent  ·  Energy-Aware Trajectory Planning and Task Offloading for Mul
+                         model rounds 3  ·  tokens 20134 in / 1029 out  ·  quotes 3/3 verbatim
+                         tools read_paper, list_my_work, search_my_work
+  REJECTED          OK   deep_agent  ·  Energy-Aware Coverage Planning for Agricultural UAV Fleets
+                         model rounds 3  ·  tokens 20519 in / 1595 out  ·  quotes 3/3 verbatim
+                         tools read_paper, list_my_work, read_my_work, search_my_work
+
+3/3 candidate(s) judged by deep_agent; traces in /home/user/new/logs/traces.jsonl
+outcomes ACT yes  SILENT yes  HOLD yes  REJECTED yes

@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+*.egg-info/
+
+# runtime state and logs are rebuilt by the app
+state/
+logs/
+
+# user-created profiles and the papers they pasted
+data/user_profiles.json
+data/user_library.json
+data/*.corrupt
+/references.bib
+inbox/
+/deadlines.ics
+docs/submission/video/

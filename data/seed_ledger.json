@@ -1,0 +1,32 @@
+{
+  "_note": "Items the radar already delivered before the demo run. Used to prove that a re-crawl is silenced without any model call.",
+  "entries": [
+    {
+      "item_id": "2511.08733",
+      "profile_id": "uav_rl",
+      "title": "Cooperative Wildfire Front Tracking with Energy-Aware UAV Swarms",
+      "first_seen": "2026-11-21",
+      "decision": "ACT",
+      "source": "seed",
+      "run_id": "seed_uav"
+    },
+    {
+      "item_id": "2511.10291",
+      "profile_id": "llm_security",
+      "title": "Benchmarking Indirect Prompt Injection in Browser Agents",
+      "first_seen": "2026-11-22",
+      "decision": "ACT",
+      "source": "seed",
+      "run_id": "seed_llm"
+    },
+    {
+      "item_id": "2510.22104",
+      "profile_id": "uav_rl",
+      "title": "Vision-Based Landing of a Single UAV on a Moving Platform",
+      "first_seen": "2026-11-02",
+      "decision": "SILENT",
+      "source": "seed",
+      "run_id": "seed_uav"
+    }
+  ]
+}
