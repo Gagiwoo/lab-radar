@@ -24,6 +24,9 @@ A personal research & CFP radar that works for any field.
 > what it is unsure of instead of dropping it.** How much it reaches is measured, not promised:
 > see *Limits* for the held-out numbers.
 
+▶ **[Demo (2:47)](https://youtu.be/lFplMkXWZwc)** — the six-scene run recorded with a real API key;
+the model waits are cut out, and the video says where.
+
 ---
 
 ## Quickstart

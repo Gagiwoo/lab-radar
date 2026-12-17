@@ -8,6 +8,7 @@
 | 팀명 | Lab-Radar |
 | 참가자 | 김도윤 · 아주대학교 국방디지털융합학과 박사수료 |
 | 저장소 | <https://github.com/Gagiwoo/lab-radar> (제출 버전: 태그 `submission`) |
+| 영상 | <https://youtu.be/lFplMkXWZwc> (2분 47초, 실제 키로 녹화·영어 자막) |
 | 개발 도구 | AI 코딩 도구(Claude Code)를 사용해 개발. 설계·연구 프로필·평가 라벨은 직접 작성 |
 | 실행 | `pip install -e .` → `python app.py` → <http://localhost:8000> (API 키 없이 동작) |
 
@@ -283,7 +284,7 @@ second look 대상에 들지 못했고(예: "kinematically feasible maneuvers"�
 | 통제: 조용함이 기본, 외부 효과 전 승인 | 관문 + `interrupt()` 승인 그래프(SQLite 체크포인터), 승인 시에만 파일 쓰기 |
 | 입력·근거·도구 호출·판단 이유 기록 | `logs/traces.jsonl`, 추적 서랍, `/api/traces`, `lab-radar verify` |
 | 실행 기록 5개 이상 | 실제 키 실행 7건 `docs/samples/keyed_check_traces.jsonl` (ACT·SILENT·중복·HOLD 2·REJECTED·승인), 키 없는 데모 14건 `demo_traces.jsonl` |
-| 3분 이내 영상 | 사용자와 문제(0:00) → 정상 작동: 조용함·중복·ACT·승인 → 보류 → 거절과 학습·되돌리기 → 다른 연구자 프로필 → 기록 (2:55, 실제 키로 녹화) |
+| 3분 이내 영상 | 사용자와 문제(0:00) → 정상 작동: 조용함·중복·ACT·승인 → 보류 → 거절과 학습·되돌리기 → 다른 연구자 프로필 → 기록 (2:47, 실제 키로 녹화) — <https://youtu.be/lFplMkXWZwc> |
 
 ### 10.1 기존 자산과 새로 구현한 범위
 

@@ -6,7 +6,7 @@
 A personal research agent that acts only on papers that truly collide with your work, holds what
 it is unsure of, and writes nothing without your tap.
 
-**Links:** repo https://github.com/Gagiwoo/lab-radar (tag `submission`) · video {video URL}
+**Links:** repo https://github.com/Gagiwoo/lab-radar (tag `submission`) · video https://youtu.be/lFplMkXWZwc
 
 ---
 

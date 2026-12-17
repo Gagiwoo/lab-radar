@@ -3,7 +3,7 @@
 | 파일 | 용도 | 남은 일 |
 |---|---|---|
 | `langchain_description_ko.md` / `.pdf` | LangChain 대회 설명서 (약 10쪽) | `{팀명}`, `{이름 · 소속}`, `{공개 저장소 URL}`, `{커밋 해시}`, 9절의 키 실행 결과 채우기 |
-| `devpost_arbiter_en.md` | Arbiter Devpost 소개글 (영문) | `{public repo URL}`, `{video URL}`, 결과 표의 키 실행 칸 채우기 |
+| `devpost_arbiter_en.md` | Arbiter Devpost 소개글 (영문) | 결과 표의 키 실행 칸 채우기 |
 | `video_script.md` | 영상 장면표 + 한국어/영어 내레이션 | 녹화 |
 
 PDF는 마크다운을 고친 뒤 다시 만들 수 있습니다.
